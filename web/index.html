@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockcheck · Exception desk</title><link rel="stylesheet" href="/vendor/bootstrap.min.css"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header><div class="brand"><span aria-hidden="true">◈</span> Dockcheck</div><div class="badge text-bg-light border">SYNTHETIC DATA · LOCAL DEMO</div></header>
+<main>
+  <section class="hero" aria-labelledby="title"><div class="eyebrow">PILOT WORKSPACE / ACCOUNTS PAYABLE</div><h1 id="title">Exception desk.</h1><p>Check the invoice against the order and the delivery. See the evidence. Keep the final decision with a person.</p></section>
+  <div class="layout">
+    <nav class="card" aria-labelledby="queue-title"><h2 id="queue-title">Review queue</h2><ul class="list-group list-group-flush" id="queue"></ul></nav>
+    <section class="card" id="workspace" aria-labelledby="caseTitle" tabindex="-1"><div class="eyebrow" id="caseId"></div><h2 id="caseTitle">Loading cases</h2><div id="records"></div>
+    <div id="result"></div>
+    <p id="status" role="status"></p>
+    <button class="btn btn-primary" id="propose" type="button" hidden>Run triage</button>
+    <form id="decision" hidden>
+      <label class="form-label" for="reason">Decision note</label><input class="form-control" id="reason" maxlength="300" required placeholder="Why are you approving or rejecting this route?">
+      <div class="actions"><button class="btn btn-primary" type="submit" value="approve">Approve route</button><button type="submit" value="reject" class="btn btn-outline-secondary">Reject route</button></div>
+    </form>
+    </section>
+  </div>
+</main>
+<footer>Dockcheck · No payments, no ERP writes, no external notifications</footer>
+</body></html>

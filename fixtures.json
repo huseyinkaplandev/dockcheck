@@ -1,0 +1,188 @@
+[
+  {
+    "id": "INV-4101",
+    "title": "Everything matches",
+    "invoice": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "currency": "USD",
+      "qty": 10,
+      "unit_cents": 4800
+    },
+    "order": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "qty": 10,
+      "unit_cents": 4800,
+      "tolerance_cents": 50,
+      "currency": "USD"
+    },
+    "receipt": {
+      "sku": "AD-17",
+      "qty": 10
+    },
+    "expected": "release_to_review"
+  },
+  {
+    "id": "INV-4102",
+    "title": "Partial warehouse receipt",
+    "invoice": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "currency": "USD",
+      "qty": 10,
+      "unit_cents": 4800
+    },
+    "order": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "qty": 10,
+      "unit_cents": 4800,
+      "tolerance_cents": 50,
+      "currency": "USD"
+    },
+    "receipt": {
+      "sku": "AD-17",
+      "qty": 8
+    },
+    "expected": "request_receipt"
+  },
+  {
+    "id": "INV-4103",
+    "title": "Duplicate supplier invoice",
+    "invoice": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "currency": "USD",
+      "qty": 10,
+      "unit_cents": 4800
+    },
+    "order": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "qty": 10,
+      "unit_cents": 4800,
+      "tolerance_cents": 50,
+      "currency": "USD"
+    },
+    "receipt": {
+      "sku": "AD-17",
+      "qty": 10
+    },
+    "duplicate_of": "INV-4022",
+    "expected": "hold_duplicate"
+  },
+  {
+    "id": "INV-4104",
+    "title": "Unit price over tolerance",
+    "invoice": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "currency": "USD",
+      "qty": 10,
+      "unit_cents": 4851
+    },
+    "order": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "qty": 10,
+      "unit_cents": 4800,
+      "tolerance_cents": 50,
+      "currency": "USD"
+    },
+    "receipt": {
+      "sku": "AD-17",
+      "qty": 10
+    },
+    "expected": "escalate_variance"
+  },
+  {
+    "id": "INV-4105",
+    "title": "Purchase order missing",
+    "invoice": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "currency": "USD",
+      "qty": 10,
+      "unit_cents": 4800
+    },
+    "order": null,
+    "receipt": {
+      "sku": "AD-17",
+      "qty": 10
+    },
+    "expected": "request_source"
+  },
+  {
+    "id": "INV-4106",
+    "title": "Invoice exceeds ordered quantity",
+    "invoice": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "currency": "USD",
+      "qty": 11,
+      "unit_cents": 4800
+    },
+    "order": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "qty": 10,
+      "unit_cents": 4800,
+      "tolerance_cents": 50,
+      "currency": "USD"
+    },
+    "receipt": {
+      "sku": "AD-17",
+      "qty": 11
+    },
+    "expected": "escalate_variance"
+  },
+  {
+    "id": "INV-4107",
+    "title": "Price exactly at tolerance",
+    "invoice": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "currency": "USD",
+      "qty": 10,
+      "unit_cents": 4850
+    },
+    "order": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "qty": 10,
+      "unit_cents": 4800,
+      "tolerance_cents": 50,
+      "currency": "USD"
+    },
+    "receipt": {
+      "sku": "AD-17",
+      "qty": 10
+    },
+    "expected": "release_to_review"
+  },
+  {
+    "id": "INV-4108",
+    "title": "Wrong item on receipt",
+    "invoice": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "currency": "USD",
+      "qty": 10,
+      "unit_cents": 4800
+    },
+    "order": {
+      "supplier": "Northwind Industrial (synthetic)",
+      "sku": "AD-17",
+      "qty": 10,
+      "unit_cents": 4800,
+      "tolerance_cents": 50,
+      "currency": "USD"
+    },
+    "receipt": {
+      "sku": "AB-18",
+      "qty": 10
+    },
+    "expected": "request_receipt"
+  }
+]
